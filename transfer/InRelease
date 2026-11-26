@@ -1,0 +1,33 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: DoseOS
+Label: DoseOS Updates
+Suite: trixie
+Codename: trixie
+Date: Thu, 26 Nov 2026 17:31:27 GMT
+Valid-Until: Tue, 25 May 2027 17:31:27 GMT
+Architectures: amd64
+Components: main
+Acquire-By-Hash: yes
+SHA256:
+ 6babed013a5449e500067cbf3c22405f5d37800f93a43f3e3ce320b171f524bf 2968 main/binary-amd64/Packages
+SHA512:
+ 5ef8f1ecd151a350cc800fac991645c62bd81e5a03efb85136b4b6d994b1aee8ccb512820a34b00824f5c0e89bde75ae328c7720c3aea09ceb58912ea7c88e6f 2968 main/binary-amd64/Packages
+
+-----BEGIN PGP SIGNATURE-----
+
+wsE5BAEBCgBtBYJrCG8mCRBMOkOR6+IN80UUAAAAAAAcACBzYWx0QG5vdGF0
+aW9ucy5vcGVucGdwanMub3JnGYkUxI6vnQAMK4W56hYy5p4fSGIAtkR+Wohu
+h8Gp+FwWIQSQ2xkVtRWoxHMSjFhMOkOR6+IN8wAA02wL/3uWtqOXwsE2KgLZ
+RIVGNw2eDVIGyqa/bNBSxP3wME6hEBBEXUBgFG03RJDxKriiIT7xRxsA/Y1/
+DRPUWrqb6L4+otLLazDAZB6AcUFZlAIeSYULilgK7ckpYcJWzeMxaXSRTake
+6N/HGosC5PSvxCYeASkG88Wrc8wdn2zGRHEGTH7Gc4yPkqZVdUR/VTe6Q2bX
+XMYaFE9gkYSyVd5Bqa/H2RAafOr4+Wr3uQ2DhIjQQpog54OrouC77QJnetkF
+m+9z8fj2v+mezm5Lc7hsMA6pTacZ2pzv++VqPjFe4Y0KrQ0zaTlHM7gngYZg
+ZLi/QHK1hjTKQKZaiGmaltrxYFqcXtH7DcGSNac3lQX4mdMRTTM4MNH2EqkB
+lD2PpMGBniTxPhhf6d+Sro0sdQm0pemqASGdlEzuYHAFbzSaRv2tnP/030Lv
+CxYfFibRCqtrpgJSvOdos0p5N0zA696DuGaMozbdQB2h66U0Pp04Um3bFymu
+c30JGDJ7RLwV5TZ8IA==
+=dsWL
+-----END PGP SIGNATURE-----

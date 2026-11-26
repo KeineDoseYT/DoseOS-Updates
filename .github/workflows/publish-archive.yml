@@ -38,14 +38,14 @@ jobs:
           fingerprint=$(gpg --batch --show-keys --with-colons publication/doseos-archive-keyring.asc | awk -F: '$1 == "fpr" { print $10; exit }')
           test "$fingerprint" = '90DB1915B515A8C473128C584C3A4391EBE20DF3'
           gpgv --keyring "$RUNNER_TEMP/keyring.gpg" --output "$RUNNER_TEMP/signed-release" publication/apt/dists/trixie/InRelease
-          cmp "$RUNNER_TEMP/signed-release" publication/apt/dists/trixie/Release
+          test "$(cat "$RUNNER_TEMP/signed-release")" = "$(cat publication/apt/dists/trixie/Release)"
           install -m 0644 transfer/README.md publication/README.md
           docker run --rm --volume "$GITHUB_WORKSPACE/publication:/published:ro" debian:13 bash -euc '
             printf "%s\n" "Types: deb" "URIs: file:/published/apt" "Suites: trixie" "Components: main" \
               "Architectures: amd64" "Signed-By: /published/doseos-archive-keyring.asc" > /tmp/doseos.sources
             opts=(-o Dir::Etc::sourcelist=/tmp/doseos.sources -o Dir::Etc::sourceparts=- -o APT::Update::Error-Mode=any)
             apt-get "${opts[@]}" update
-            apt-cache "${opts[@]}" show doseos-desktop | grep -q "^X-DoseOS-Changes:"
+            apt-cache "${opts[@]}" show doseos-desktop | grep "^X-DoseOS-Changes:"
             mkdir /tmp/dose-packages
             chown _apt /tmp/dose-packages
             cd /tmp/dose-packages
@@ -59,3 +59,18 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Publish authenticated DoseOS desktop packages"
           git push origin HEAD:main
+          url="https://raw.githubusercontent.com/KeineDoseYT/DoseOS-Updates/main/apt/dists/trixie/InRelease"
+          curl --retry 12 --retry-delay 5 --retry-all-errors --fail --silent --show-error "$url" -o "$RUNNER_TEMP/public-InRelease"
+          cmp "$RUNNER_TEMP/public-InRelease" apt/dists/trixie/InRelease
+          docker run --rm --volume "$GITHUB_WORKSPACE/publication/doseos-archive-keyring.asc:/archive-key.asc:ro" debian:13 bash -euc '
+            apt-get update -qq
+            apt-get install -y --no-install-recommends ca-certificates
+            printf "%s\n" "Types: deb" "URIs: https://raw.githubusercontent.com/KeineDoseYT/DoseOS-Updates/main/apt" \
+              "Suites: trixie" "Components: main" "Architectures: amd64" "Signed-By: /archive-key.asc" > /tmp/doseos.sources
+            opts=(-o Dir::Etc::sourcelist=/tmp/doseos.sources -o Dir::Etc::sourceparts=- -o APT::Update::Error-Mode=any)
+            apt-get "${opts[@]}" update
+            install -d -o _apt /tmp/doseos-download
+            cd /tmp/doseos-download
+            apt-get "${opts[@]}" download doseos-desktop systemsettings
+            test "$(find . -maxdepth 1 -name "*.deb" | wc -l)" -eq 2
+          '
