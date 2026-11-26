@@ -1,24 +1,25 @@
 Package: doseos-desktop
-Version: 0.9.0
+Version: 0.9.1
 Section: kde
 Priority: optional
 Architecture: amd64
 Maintainer: DoseOS
-Depends: plasma-workspace (>= 4:6.3), plasma-desktop, plasma-widgets-addons, plasma-nm, plasma-pa, powerdevil, kwin-common (>= 4:6.3.6), kwin-common (<< 4:6.4~), libkf6config-bin, dbus-bin, python3, pkexec, polkit-kde-agent-1, fonts-inter, qml6-module-org-kde-ksysguard, qml6-module-org-kde-plasma-plasma5support, ksystemstats, sddm-theme-breeze, dolphin, firefox-esr, konsole, systemsettings (>= 4:6.3.4-2+0doseos2), plasma-discover, qml6-module-qtquick-dialogs, qml6-module-qtquick-shapes, libkf6kcmutils-bin, kscreen, bluedevil, kde-config-screenlocker
+Depends: plasma-workspace (>= 4:6.3), plasma-desktop, plasma-widgets-addons, plasma-nm, plasma-pa, powerdevil, kwin-common (>= 4:6.3.6), kwin-common (<< 4:6.4~), libkf6config-bin, dbus-bin, python3, ca-certificates, pkexec, polkit-kde-agent-1, fonts-inter, qml6-module-org-kde-ksysguard, qml6-module-org-kde-plasma-plasma5support, ksystemstats, sddm-theme-breeze, dolphin, firefox-esr, konsole, systemsettings (>= 4:6.3.4-2+0doseos3), plasma-discover, qml6-module-qtquick-dialogs, qml6-module-qtquick-shapes, libkf6kcmutils-bin, kscreen, bluedevil, kde-config-screenlocker
 Description: DoseOS desktop, Dose UI and Dose Settings
  Native Plasma widgets, panels, dock and coordinated desktop and greeter styling.
-Filename: pool/main/doseos-desktop_0.9.0_amd64.deb
-Size: 2605832
-SHA256: ddf9f59f8c84e70450503db87792e26d2b32d7766c68bd22b5f4bc2566755702
-X-DoseOS-Settings-Version: 4:6.3.4-2+0doseos2
+Filename: pool/main/doseos-desktop_0.9.1_amd64.deb
+Size: 2605800
+SHA256: e6c192e28db76ab87ecb5fbe0eccc1e9ed1abeb61b3a532256d602da5c7d893b
+X-DoseOS-Settings-Version: 4:6.3.4-2+0doseos3
 X-DoseOS-Changes:
- Weiße Ecken zwischen Fensterrahmen und Einstellungsoberfläche entfernt.
- Der Fenstertitel der KDE-Systemeinstellungen erscheint einmal.
- DoseOS-Updates können in den Systemeinstellungen geprüft und gemeinsam installiert werden.
- Die Änderungsübersicht zeigt die Fixes der installierten und der verfügbaren Version.
+ Nicht verfügbare KDE-Module erscheinen weder als deaktivierte Karten noch in der Suche.
+ Seitenleiste, Überschriften und Einstellungsgruppen einheitlich gestaltet.
+ Übersicht auf Version, Updates und Schnellzugriffe reduziert.
+ Hintergrundbilder mit Namen versehen und Farbschema-Auswahl vereinfacht.
+ Leere Audiogeräte-Karten und doppelte Arbeitsflächen-Einstellungen entfernt.
 
 Package: systemsettings
-Version: 4:6.3.4-2+0doseos2
+Version: 4:6.3.4-2+0doseos3
 Architecture: amd64
 Maintainer: Debian Qt/KDE Maintainers <debian-qt-kde@lists.debian.org>
 Installed-Size: 1518
@@ -32,7 +33,7 @@ Description: System Settings interface
  Desktop configuration application.
  .
  This package is part of the KDE base workspace module.
-Filename: pool/main/systemsettings_6.3.4-2+0doseos2_amd64.deb
-Size: 365156
-SHA256: 90f99dec36007d6ab2dc44b76aa3f55d373174d5f7f4a4d7292ded1c65ad6541
+Filename: pool/main/systemsettings_6.3.4-2+0doseos3_amd64.deb
+Size: 365656
+SHA256: 18e07e1d1e2e47d86201953a85de74a7bdb9af000aee5269071435369f22de1c
 
