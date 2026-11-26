@@ -30,8 +30,17 @@ jobs:
           payload="$RUNNER_TEMP/payload.tar.xz"
           for part in transfer/doseos-apt-part-*.b64; do base64 -d "$part"; done > "$payload"
           printf '%s  %s\n' "$(cat transfer/sha256.txt)" "$payload" | sha256sum --check
-          mkdir -p publication/apt
-          tar --extract --xz --file "$payload" --directory publication/apt --no-same-owner --no-same-permissions
+          unpacked="$RUNNER_TEMP/archive"
+          mkdir -p "$unpacked" publication/apt
+          tar --extract --xz --file "$payload" --directory "$unpacked" --no-same-owner --no-same-permissions
+          index="$unpacked/dists/trixie/main/binary-amd64/Packages"
+          version="$(awk '$1 == "Version:" { print $2; exit }' "$index")"
+          companion="$(awk '$1 == "X-DoseOS-Settings-Version:" { print $2; exit }' "$index")"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$companion" =~ ^[0-9]+:[A-Za-z0-9.+~:-]+$ ]]
+          mkdir -p "publication/apt/source/$version"
+          cp -a "$unpacked/dists" "$unpacked/pool" publication/apt/
+          cp -a "$unpacked/source/." "publication/apt/source/$version/"
           install -m 0644 transfer/InRelease publication/apt/dists/trixie/InRelease
           install -m 0644 transfer/doseos-archive-keyring.asc publication/doseos-archive-keyring.asc
           gpg --batch --dearmor --output "$RUNNER_TEMP/keyring.gpg" publication/doseos-archive-keyring.asc
@@ -60,9 +69,13 @@ jobs:
           git commit -m "Publish authenticated DoseOS desktop packages"
           git push origin HEAD:main
           url="https://raw.githubusercontent.com/KeineDoseYT/DoseOS-Updates/main/apt/dists/trixie/InRelease"
-          curl --retry 12 --retry-delay 5 --retry-all-errors --fail --silent --show-error "$url" -o "$RUNNER_TEMP/public-InRelease"
+          for attempt in {1..18}; do
+            if curl --fail --silent --show-error "$url" -o "$RUNNER_TEMP/public-InRelease" &&
+                cmp -s "$RUNNER_TEMP/public-InRelease" apt/dists/trixie/InRelease; then break; fi
+            sleep 5
+          done
           cmp "$RUNNER_TEMP/public-InRelease" apt/dists/trixie/InRelease
-          docker run --rm --volume "$GITHUB_WORKSPACE/publication/doseos-archive-keyring.asc:/archive-key.asc:ro" debian:13 bash -euc '
+          docker run --rm -e "VERSION=$version" -e "COMPANION=$companion" --volume "$GITHUB_WORKSPACE/publication/doseos-archive-keyring.asc:/archive-key.asc:ro" debian:13 bash -euc '
             apt-get update -qq
             apt-get install -y --no-install-recommends ca-certificates
             printf "%s\n" "Types: deb" "URIs: https://raw.githubusercontent.com/KeineDoseYT/DoseOS-Updates/main/apt" \
@@ -71,6 +84,6 @@ jobs:
             apt-get "${opts[@]}" update
             install -d -o _apt /tmp/doseos-download
             cd /tmp/doseos-download
-            apt-get "${opts[@]}" download doseos-desktop systemsettings
+            apt-get "${opts[@]}" download "doseos-desktop=$VERSION" "systemsettings=$COMPANION"
             test "$(find . -maxdepth 1 -name "*.deb" | wc -l)" -eq 2
           '
