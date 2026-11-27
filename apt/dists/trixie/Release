@@ -2,12 +2,12 @@ Origin: DoseOS
 Label: DoseOS Updates
 Suite: trixie
 Codename: trixie
-Date: Thu, 26 Nov 2026 18:13:03 GMT
-Valid-Until: Tue, 25 May 2027 18:13:03 GMT
+Date: Thu, 26 Nov 2026 18:58:32 GMT
+Valid-Until: Tue, 25 May 2027 18:58:32 GMT
 Architectures: amd64
 Components: main
 Acquire-By-Hash: yes
 SHA256:
- 67f36f4ce3d6fbac4001c3d7d9a3df52e133e69f50f16634c7081b3b7f8d3fc8 3047 main/binary-amd64/Packages
+ 8369b4ce98e704fcab0a46950dceccb21e8d6be4272d1b3714ff2350cacee4e0 3083 main/binary-amd64/Packages
 SHA512:
- b4aa25bd1ab437fa65cbc9f1ac555e7b03a6a25fa7bd562f4a2d49a2af9ba15f25b42d2790144a9387a6ebfa8524c03b9ece90a0a2e813f2e2fbac91f4e9166f 3047 main/binary-amd64/Packages
+ dba1766852b83f0a179d17cc028251a51c055be1a297e7995d6b705ca96888613b6b9fa5fae43d22d60f90c7f7eaea06bcac3f6e74a69d68cdd531e5f0a4d039 3083 main/binary-amd64/Packages

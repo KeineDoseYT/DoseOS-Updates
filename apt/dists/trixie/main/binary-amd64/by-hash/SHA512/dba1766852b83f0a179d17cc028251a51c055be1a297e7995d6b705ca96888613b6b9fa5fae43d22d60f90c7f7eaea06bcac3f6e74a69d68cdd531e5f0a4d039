@@ -1,0 +1,38 @@
+Package: doseos-desktop
+Version: 0.10.0
+Section: kde
+Priority: optional
+Architecture: amd64
+Maintainer: DoseOS
+Depends: plasma-workspace (>= 4:6.3), plasma-desktop, plasma-widgets-addons, plasma-nm, plasma-pa, powerdevil, kwin-common (>= 4:6.3.6), kwin-common (<< 4:6.4~), libkf6config-bin, dbus-bin, python3, ca-certificates, pkexec, polkit-kde-agent-1, fonts-inter, qml6-module-org-kde-ksysguard, qml6-module-org-kde-plasma-plasma5support, ksystemstats, sddm-theme-breeze, breeze-icon-theme, dolphin, firefox-esr, konsole, systemsettings (>= 4:6.3.4-2+0doseos4), plasma-discover, qml6-module-qtquick-dialogs, qml6-module-qtquick-shapes, libkf6kcmutils-bin, kscreen, bluedevil, kde-config-screenlocker
+Description: DoseOS desktop, Dose UI and Dose Settings
+ Native Plasma widgets, panels, dock and coordinated desktop and greeter styling.
+Filename: pool/main/doseos-desktop_0.10.0_amd64.deb
+Size: 2980476
+SHA256: a59a01227d38adf8b956b9631237191c058fcb4e0556c0858268541b8ca9b8cc
+X-DoseOS-Settings-Version: 4:6.3.4-2+0doseos4
+X-DoseOS-Changes:
+ Dose Files bringt ein abgestimmtes blau-violettes Design für den vorhandenen KDE-Dateimanager.
+ Die Werkzeugleiste bietet ein Suchfeld, und die Ordneransicht zeigt die aktuelle Position, einen Ordnerknopf und den Dateiimport.
+ Die Seitenleiste zeigt Orte, Geräte und den tatsächlich verfügbaren Speicher.
+ Eigene Ordnersymbole ergänzen Dolphins Dateivorschauen, Kontextmenüs und Ansichtsmodi.
+
+Package: systemsettings
+Version: 4:6.3.4-2+0doseos4
+Architecture: amd64
+Maintainer: Debian Qt/KDE Maintainers <debian-qt-kde@lists.debian.org>
+Installed-Size: 1518
+Depends: qml6-module-org-kde-kirigami, qml6-module-qtquick, qml6-module-qtquick-controls, qml6-module-qtquick-layouts, kio6, libc6 (>= 2.38), libkf6authcore6 (>= 6.10.0~), libkf6colorscheme6 (>= 6.0.0), libkf6configcore6 (>= 6.10.0~), libkf6configwidgets6 (>= 6.0.0), libkf6coreaddons6 (>= 6.0.0), libkf6crash6 (>= 6.10.0~), libkf6dbusaddons6 (>= 6.10.0~), libkf6i18n6 (>= 6.10.0~), libkf6i18nqml6 (>= 6.10.0~), libkf6itemmodels6 (>= 6.10.0~), libkf6itemviews6 (>= 6.10.0~), libkf6jobwidgets6 (>= 6.10.0~), libkf6kcmutils6 (>= 6.10.0~), libkf6kcmutilscore6 (>= 6.10.0~), libkf6kiocore6 (>= 6.10.0~), libkf6kiogui6 (>= 6.10.0~), libkf6runner6 (>= 6.10.0~), libkf6service-bin, libkf6service6 (>= 6.10.0~), libkf6widgetsaddons6 (>= 6.10.0~), libkf6windowsystem6 (>= 6.10.0~), libkf6xmlgui6 (>= 6.10.0), libplasmaactivities6 (>= 6.3.4~), libqt6core6t64 (>= 6.8.2), libqt6gui6 (>= 6.7.0~), libqt6qml6 (>= 6.7.0~), libqt6quick6 (>= 6.7.0~), libqt6quickwidgets6 (>= 6.7.0~), libqt6widgets6 (>= 6.7.0~), libstdc++6 (>= 13.1)
+Breaks: kde-config-systemd (<< 1.2.1-3.1~)
+Replaces: kde-config-systemd (<< 1.2.1-3.1~)
+Section: kde
+Priority: optional
+Homepage: https://invent.kde.org/plasma/systemsettings
+Description: System Settings interface
+ Desktop configuration application.
+ .
+ This package is part of the KDE base workspace module.
+Filename: pool/main/systemsettings_6.3.4-2+0doseos4_amd64.deb
+Size: 365636
+SHA256: b1eaff415db0b9a26dc6dab682e62a5d8fcf3cb152edb3addde8422f67388e60
+
